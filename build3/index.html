@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CyberLab</title>
-<meta name="theme-color" content="#000000"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap"><link rel="stylesheet" href="cy.css?v=1795697721">
+<meta name="theme-color" content="#000b2e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap"><link rel="stylesheet" href="cy.css?v=1795698476">
 </head><body>
 <header class="site"><a class="brand" href="index.html" aria-label="CyberLab home">CYBER<b>LAB</b></a><nav aria-label="Sections"><a data-tab="guides" href="guides.html">Guides</a><a data-tab="labs" href="labs.html">Labs</a><a data-tab="exam" href="exam.html">Exam</a><a data-tab="career" href="career.html">Career</a></nav></header>
 <section class="hero-wide" id="top">
@@ -24,7 +24,7 @@
 <div class="msg info">The lessons and questions are original practice material and have not been reviewed by an outside expert. They teach defence only. Only test systems you own or have written permission to test. Laws change, so confirm anything legal with an official source. The <a href="career.html">Career page</a> marks each fact as sourced, indicative or unverified.</div>
 </main>
 <footer class="site">CYBERLAB · Practice material only. Other designs: <a href="../index.html">Build #1 (blog)</a> · <a href="../build2/index.html">Build #2 (dark assistant)</a>.</footer>
-<script src="cy-lessons.js?v=1795697721"></script><script src="cy-mods.js?v=1795697721"></script><script src="cy-core.js?v=1795697721"></script><script src="cy-labs.js?v=1795697721"></script><script src="cy-skyline.js?v=1795697721"></script><script>
+<script src="cy-lessons.js?v=1795698476"></script><script src="cy-mods.js?v=1795698476"></script><script src="cy-core.js?v=1795698476"></script><script src="cy-labs.js?v=1795698476"></script><script src="cy-skyline.js?v=1795698476"></script><script>
 (function(){const $=CY.$,esc=CY.esc;const s=CY.state();
  const LAB={};Object.keys(CYLABS).forEach(k=>LAB[k]=CYLABS[k].title);
  $('top').insertAdjacentHTML('afterbegin',CY.skyline());
@@ -40,6 +40,6 @@
  document.addEventListener('keydown',e=>{if(e.key==='Escape')showPanel(null)});
  $('stats').innerHTML=`<div><b>${done} / ${ps.length}</b><span>guides complete</span></div><div><b>${have} / ${need}</b><span>steps done</span></div><div><b>8</b><span>practice labs</span></div><div><b>96</b><span>exam questions</span></div>`;
  $('rows').innerHTML=ps.map(({m,p,h})=>`<a href="${m.href}"><span class="n">${m.id}</span><span><b>${esc(m.title)}</b><small>${esc(m.desc)}</small></span><span class="bar" aria-hidden="true"><i style="width:${Math.round(100*p.have/p.need)}%"></i></span></a>`).join('');
- $('labs').innerHTML=CYMODS.map(m=>{const n=CY.labCount(s,m.lab);return `<a class="post" href="lab.html?lab=${m.lab}"><div class="thumb short"><b>${esc(LAB[m.lab])}</b></div><div class="pb"><span class="pill" style="align-self:flex-start">Guide ${m.id}</span><div class="bar" aria-hidden="true"><i style="width:${Math.min(100,Math.round(100*n/CY.LABMIN))}%"></i></div><small>${n} of 8 tasks solved${n>=CY.LABMIN?' · complete':''}</small></div></a>`}).join('')})();
+ $('labs').innerHTML=CYMODS.map(m=>{const n=CY.labCount(s,m.lab);return `<a class="post" href="lab.html?lab=${m.lab}"><div class="thumb short" style="background:linear-gradient(135deg,${CYMETA[m.id].grad[0]},${CYMETA[m.id].grad[1]})"><b>${esc(LAB[m.lab])}</b></div><div class="pb"><span class="pill" style="align-self:flex-start">Guide ${m.id}</span><div class="bar" aria-hidden="true"><i style="width:${Math.min(100,Math.round(100*n/CY.LABMIN))}%"></i></div><small>${n} of 8 tasks solved${n>=CY.LABMIN?' · complete':''}</small></div></a>`}).join('')})();
 </script>
 </body></html>
