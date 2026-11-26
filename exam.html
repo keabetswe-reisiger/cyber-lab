@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cybersecurity exam practice</title>
 <meta name="theme-color" content="#2d4b8d"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"><link rel="stylesheet" href="cy.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"><link rel="stylesheet" href="cy.css?v=1795696342">
 </head><body>
 <div class="topbar">Free, hands-on cybersecurity practice for students. <a href="career.html">Read more</a></div>
 <header><h1><a href="index.html"><span class="be">Cyber</span><span class="rest">Lab</span></a></h1><span class="sp" style="flex:1"></span><a href="index.html">Modules</a><a href="index.html#labs">Labs</a><a href="career.html">Career</a><a class="cta" href="exam.html">Exam practice</a></header>
@@ -12,7 +12,7 @@
 <div class="row" id="tabs" style="margin:10px 0"></div>
 <div id="view"></div>
 </main>
-<script src="cy-q.js"></script><script src="cy-mods.js"></script><script src="cy-core.js"></script><script>
+<script src="cy-q.js?v=1795696342"></script><script src="cy-mods.js?v=1795696342"></script><script src="cy-core.js?v=1795696342"></script><script>
 const Q=CYQ.bank().map(q=>Object.assign({},q,{mod:q.m}));const $=id=>document.getElementById(id),esc=CY.esc;
 const title=n=>{const m=CYMODS.find(x=>x.id===n);return 'Module '+n+': '+(m?m.title:'')};
 let tab='practice';let run=null;let timer=null;
