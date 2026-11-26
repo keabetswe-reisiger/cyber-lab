@@ -1,0 +1,111 @@
+/* cy-q.js: original practice questions (not from any official exam). Q(module, question, correct answer, [three wrong answers], explanation).
+   The correct answer is stored first and the page shuffles the options each time. 12 per module. */
+window.CY_Q=[];
+(function(){const Q=(m,q,c,w,why)=>CY_Q.push({m,q,c,w,why});
+/* 1 Security thinking */
+Q(1,'Which goal does a backup mainly support?','Availability',['Confidentiality','Authentication','Anonymity'],'A backup lets you get data and systems back when something fails, which protects availability.');
+Q(1,'A competitor reads your private price list. Which goal failed?','Confidentiality',['Integrity','Availability','Non-repudiation only'],'Someone unauthorised could see the information.');
+Q(1,'Likelihood 3 and impact 4 give a risk score of','12',['7','1','34'],'Likelihood multiplied by impact: 3 x 4 = 12.');
+Q(1,'A weakness that a threat could use is a','Vulnerability',['Asset','Backup','Policy'],'A vulnerability is a weakness; a threat is what could exploit it.');
+Q(1,'Which is an asset?','A customer database',['A phishing email','A weak password','A malware sample'],'An asset is something of value you want to protect.');
+Q(1,'Accepting a small risk knowingly is called','Risk acceptance',['Risk transfer','Risk elimination','Risk inflation'],'You decide the cost of reducing it is higher than the harm.');
+Q(1,'Insurance against data loss is mainly','Risk transfer (sharing)',['Risk acceptance','Prevention','Detection'],'The financial impact is moved to the insurer.');
+Q(1,'Why is "security is only about technology" wrong?','People and processes cause or stop many incidents',['Technology cannot protect anything','Law replaces tools','Only experts are affected'],'Most incidents involve mistakes, tricks or weak processes, not just software.');
+Q(1,'A power cut stops the card machine for an hour. This is mainly an','Availability failure',['Integrity failure','Confidentiality failure','Encryption failure'],'The system could not be used when needed.');
+Q(1,'Defence in depth means','Several layers of protection, so one failure is not fatal',['One very strong lock','No protection needed','Protecting only the network edge'],'Layers mean an attacker must beat more than one control.');
+Q(1,'Which action lowers the likelihood of laptop theft?','Keep it locked away when unattended',['Buy insurance','Save a backup','Encrypt the disk'],'Physical protection reduces how often theft happens. Backup and encryption reduce impact.');
+Q(1,'Which action lowers the impact of laptop theft?','Full-disk encryption and a backup',['Leaving it in the car','Sharing the password','Skipping updates'],'Encryption keeps data private and a backup keeps it available even if the device is gone.');
+/* 2 Passwords */
+Q(2,'How many 4-digit PINs exist (0000 to 9999)?','10,000',['9,999','1,000','40,000'],'10 choices for each of 4 positions: 10^4.');
+Q(2,'Which adds more strength: one extra random character or swapping a to @?','One extra random character',['Swapping a to @','They are equal','Neither matters'],'An extra character multiplies the guesses needed. Predictable swaps are in attackers\' tools.');
+Q(2,'A salt is','Random data added before hashing',['A type of firewall','A backup method','A second password'],'It makes identical passwords produce different hashes.');
+Q(2,'Credential stuffing is','Trying leaked email and password pairs on other sites',['Guessing a PIN','Installing a keylogger','Blocking a website'],'It relies on people reusing passwords.');
+Q(2,'Which MFA method is generally strongest against phishing?','A hardware security key',['SMS code','Security questions','Email reminder'],'Security keys check the website address, so fake sites cannot reuse them. SMS codes can be tricked or intercepted.');
+Q(2,'Modern guidance (such as NIST SP 800-63B) on forced password changes is that','They should not be forced without a sign of compromise',['They must happen every 30 days','They are required daily','They must be shortened'],'Forced frequent changes lead to weak, predictable patterns.');
+Q(2,'What should a site do when you choose a new password?','Check it against lists of breached or common passwords',['Require exactly one symbol','Reject all spaces','Make you reuse your old one'],'Blocking known leaked passwords stops easy attacks.');
+Q(2,'A password manager helps mainly by','Creating and storing unique passwords',['Removing the need for MFA','Hiding your IP address','Speeding up the internet'],'Unique passwords per site stop one leak spreading.');
+Q(2,'A site stores your password in plain text. Why is that bad?','A breach exposes every password directly',['It makes the site slower','It stops MFA','It breaks HTTPS'],'Hashes are meant to make stolen data much harder to use.');
+Q(2,'8 random lowercase letters give about how many combinations?','209 billion',['26 thousand','8 million','2 trillion'],'26^8 is about 2.09 x 10^11.');
+Q(2,'Which is the best backup option if you lose your phone with the authenticator app?','Saved recovery codes kept somewhere safe',['Nothing, you cannot recover','A shared account','The same password everywhere'],'Recovery codes let you regain access if your device is gone.');
+Q(2,'A strong, easy-to-remember choice is','A long passphrase of unrelated words',['Your birthday','Password1!','Your name and year'],'Length and unpredictability beat clever substitutions.');
+/* 3 Phishing */
+Q(3,'Which is a classic phishing red flag?','Pressure to act within minutes',['A polite greeting','A company logo','A reply-to address'],'Urgency is designed to stop you thinking.');
+Q(3,'"rnicrosoft.com" (r and n) imitating "microsoft.com" is a','Lookalike domain',['Subdomain','Certificate','Firewall rule'],'Letters that look similar are used to imitate a trusted name.');
+Q(3,'What should you do with a suspicious link in an email?','Not click; check the address by another route',['Click to see','Forward to friends','Reply asking'],'Go to the real site by typing the address or using the official app.');
+Q(3,'Spear phishing is','Phishing aimed at a specific person using personal details',['Phishing by SMS','Phishing by fax','Random mass emails'],'Attackers research the target so the message seems real.');
+Q(3,'Smishing is phishing by','SMS',['Voice call','Email','Social media only'],'The "sms" in the name is the clue.');
+Q(3,'A call from "your bank" asks for the one-time code just sent. You should','Hang up and call the number on your card',['Read the code out','Give half the code','Ask them to prove it by SMS'],'One-time codes are for you alone. Call back via a trusted number.');
+Q(3,'The CEO emails asking staff to buy gift cards secretly. This is probably','Business email compromise or impersonation',['A routine request','A software update','A good time to reply fast'],'Impersonating authority with urgency and secrecy is a known scam pattern.');
+Q(3,'Which attachment is most suspicious?','Unexpected "invoice.exe" or a macro document from a stranger',['A PDF you requested','A photo from a friend after a chat','A signed contract you were waiting for'],'Unexpected executables and macro documents are common malware carriers.');
+Q(3,'You clicked a phishing link and entered your password. First step?','Change the password from the real site and report it',['Wait','Delete the email only','Ignore it'],'Speed limits the damage.');
+Q(3,'Why report phishing even if you did not click?','Others may be targeted and IT can block it',['It is required by physics','It stops spam forever','It wins prizes'],'Reports let others be warned and the message removed.');
+Q(3,'A padlock in the browser on a phishing site means','The connection is encrypted, not that the site is honest',['The site is safe','The owner is verified','The site is government approved'],'Attackers can get certificates too.');
+Q(3,'A QR code on a parking meter sticker may be','A fake covering the real one',['Always safe','Always the city','Encrypted'],'Attackers place stickers over genuine codes (quishing). Use the official app.');
+/* 4 Devices */
+Q(4,'Why install security updates promptly?','They fix weaknesses attackers already know about',['They make files larger','They remove the need for backups','They lower the price'],'Patches close known holes.');
+Q(4,'Ransomware does what?','Locks files and demands payment',['Only watches you','Only slows the Wi-Fi','Only deletes cookies'],'It extorts payment for access.');
+Q(4,'The 3-2-1 rule says keep','3 copies, 2 storage types, 1 offsite or offline',['3 drives, 2 PCs, 1 phone','3 passwords, 2 users, 1 admin','3 updates, 2 restarts, 1 scan'],'It spreads copies across types and places.');
+Q(4,'A trojan is','Malware disguised as something useful',['A self-copying worm only','A firewall','A hash'],'It tricks you into running it.');
+Q(4,'Spyware mainly','Secretly collects information',['Encrypts your files for ransom','Fixes bugs','Makes backups'],'It watches what you do and sends data to the attacker.');
+Q(4,'Installing apps only from official stores helps because','They are screened, though not perfect',['They are always free','They cannot be updated','They never need permissions'],'Official stores reduce, not remove, the risk.');
+Q(4,'Which screen lock is best?','A PIN or biometric with auto-lock',['Swipe only','None','A pattern visible to others'],'A real lock stops casual access if the device is lost.');
+Q(4,'Why test a restore from backup?','An untested backup may not work',['It makes the backup bigger','It deletes old copies','It is required by Wi-Fi'],'Only a successful restore proves it.');
+Q(4,'Full-disk encryption protects against','Data being read from a lost or stolen device',['Phishing emails','Weak passwords on websites','Power cuts'],'Without the key, the stored data is unreadable.');
+Q(4,'Pirated software is risky because','It often carries malware and gets no updates',['It is illegal only','It is always slower','It cannot be installed'],'Cracked installers are a common malware route.');
+Q(4,'Which is the best response to ransomware?','Isolate the device, report, restore from clean backups',['Pay immediately','Reboot repeatedly','Plug in all backup drives'],'Paying gives no guarantee and funds more attacks. Do not connect backups to an infected system.');
+Q(4,'A phone asks to install an update tonight. Best habit?','Install it, or enable automatic updates',['Delay for months','Switch updates off','Uninstall the OS'],'Timely updates are among the best basic protections.');
+/* 5 Networks */
+Q(5,'HTTPS mainly provides','An encrypted connection to the site',['Proof the owner is honest','A virus scan','Free hosting'],'It protects the channel from eavesdropping and tampering.');
+Q(5,'DNS does what?','Turns names into addresses',['Stores passwords','Blocks malware','Creates backups'],'It is the internet\'s phone book.');
+Q(5,'A firewall','Allows or blocks traffic by rules',['Writes emails','Updates apps','Hashes passwords'],'It filters traffic according to its rules.');
+Q(5,'Which domain does https://mybank.com.secure-login.example/ belong to?','secure-login.example',['mybank.com','com','login'],'The registered domain is the part just before the first single slash, here secure-login.example.');
+Q(5,'A VPN mainly protects','Traffic between you and the VPN provider',['You from phishing','Your device from malware','Your accounts from reuse'],'It does not fix other risks and it moves trust to the provider.');
+Q(5,'An "evil twin" is','A fake Wi-Fi hotspot with a believable name',['A copy of a database','A second firewall','A spare router'],'Attackers imitate real network names.');
+Q(5,'Which Wi-Fi security is best for home?','WPA3 (or WPA2) with a long password',['Open with no password','WEP','Hidden name only'],'Strong encryption and a long key keep neighbours and passers-by out.');
+Q(5,'What should you change on a new home router?','The default admin password',['The colour','Nothing','The brand'],'Default logins are widely known.');
+Q(5,'Best choice for banking in a mall on public Wi-Fi','Use mobile data or the bank app',['Use any free Wi-Fi','Turn off HTTPS','Share your password'],'Avoid untrusted networks for sensitive tasks.');
+Q(5,'A website certificate shows','A key belongs to that domain name',['The owner is trustworthy','The site is virus-free','The server is in South Africa'],'It binds a key to a name, nothing more.');
+Q(5,'A browser warns that a certificate is invalid. You should','Stop and not enter details',['Click through','Disable the warning','Send your password to check'],'The warning means the identity or connection may be wrong.');
+Q(5,'Why turn off auto-join for open Wi-Fi?','Your phone may join a fake network',['It saves screen time','Wi-Fi is then faster','It deletes cookies'],'Auto-join can connect you to an attacker\'s hotspot with a familiar name.');
+/* 6 Access control */
+Q(6,'Authentication means','Proving who you are',['Deciding what you can do','Scrambling data','Recording events'],'Authorisation is the "what you may do" part.');
+Q(6,'Authorisation means','Deciding what an identified user may do',['Proving identity','Hashing','Backing up'],'It comes after authentication.');
+Q(6,'Least privilege means','Giving only the access needed for the job',['Giving everyone admin','Giving no access','Sharing one account'],'Minimum access limits damage.');
+Q(6,'Separation of duties is','Splitting a risky task between two people',['Using two passwords','Two firewalls','Two backups'],'One person cannot abuse the whole process alone.');
+Q(6,'What should happen when an employee leaves?','Their access is removed at once',['Wait a month','Leave it open','Share it with others'],'Old accounts are easy entry points.');
+Q(6,'Why are shared accounts risky?','You cannot tell who did what',['They cost more','They are always slower','They need MFA'],'Accountability needs individual identity.');
+Q(6,'A role in access control is','A named bundle of permissions',['A type of virus','A network cable','A backup'],'People are assigned roles instead of individual permissions.');
+Q(6,'A regular check of who has what access is','An access review',['A backup test','A penetration','A patch'],'It finds leftover or excessive permissions.');
+Q(6,'Which is the best example of least privilege?','A cashier can ring sales but not edit prices',['A cashier is admin','A manager shares a login','Everyone can approve refunds'],'Rights match the job.');
+Q(6,'Broken access control in the OWASP Top 10 is','Users reaching data or actions they should not',['A type of encryption','A DNS fault','A virus'],'It is listed first in the 2025 edition.');
+Q(6,'Giving a temporary contractor permanent admin rights breaks','Least privilege',['Encryption','Hashing','DNS'],'Access should fit the need and its duration.');
+Q(6,'A mover (changed job) should','Lose access they no longer need',['Keep everything','Get admin','Share it with the old team'],'Permissions should follow the new role.');
+/* 7 Logs and response */
+Q(7,'Many failed logins then a success from one address suggests','A brute-force attack that worked',['A normal day','A power cut','A DNS fault'],'The attacker eventually guessed the password.');
+Q(7,'A log is','A time-stamped record of events',['A type of password','A firewall rule','A virus'],'It is the system\'s diary.');
+Q(7,'In incident response, containment means','Stopping the damage from spreading',['Deleting the evidence','Waiting','Blaming staff'],'For example disabling an account or isolating a device.');
+Q(7,'Why preserve evidence?','You need it to find out what happened',['It saves disk space','It wins awards','It hides the incident'],'Deleting logs destroys the investigation trail.');
+Q(7,'Which stage comes after containment?','Investigate and recover',['Ignore','Detect','Prepare the budget'],'You work out cause and scope, remove it and restore.');
+Q(7,'A sign-in at 03:00 from another country for a day worker is','An anomaly worth checking',['Normal','A backup','A patch'],'It differs from normal behaviour.');
+Q(7,'Which is the best first action for a suspected hacked account?','Disable or reset it and report',['Delete logs','Ignore it','Tell no one'],'Contain and tell the right people.');
+Q(7,'Why review an incident afterwards?','To learn and improve controls',['To assign blame','To delete records','To avoid reporting'],'The review turns a bad day into better defences.');
+Q(7,'POPIA section 22 relates to','Notifying security compromises',['Password length','Wi-Fi speed','Backups'],'It covers notifying the Information Regulator and affected people.');
+Q(7,'Does the Regulator\'s fact sheet say low-risk compromises need not be reported?','No, there is no risk threshold',['Yes, only high risk','Only if over R1 million','Only after a year'],'The Information Regulator says all security compromises must be reported.');
+Q(7,'An alert is','An automatic warning when a pattern is spotted',['A backup','A password','A cable'],'Alerts help you notice trouble quickly.');
+Q(7,'Why is "Logging and alerting failures" a named OWASP risk?','Attacks go unnoticed without it',['Logs make sites faster','Logs replace passwords','Logs are optional art'],'If nobody sees an attack, it can continue for months.');
+/* 8 Secure software and privacy */
+Q(8,'Injection happens when','User input is run as part of a command',['A backup fails','A cable is cut','A password is long'],'The program fails to keep data separate from commands.');
+Q(8,'The main defence against SQL injection is','Parameterised queries',['Longer URLs','Faster servers','Hidden menus'],'Inputs are then treated only as data.');
+Q(8,'Cross-site scripting (XSS) means','Attacker script runs in another user\'s browser',['Two sites share a cable','A password leaks by fire','A VPN fails'],'Untrusted input is shown without being handled safely.');
+Q(8,'Changing /invoice?id=1042 to 1043 shows another person\'s invoice. This is','Broken access control',['A VPN','Salting','A brute force'],'The server did not check ownership.');
+Q(8,'Where should authorisation checks happen?','On the server for every request',['Only in the browser','Only at login','Nowhere'],'Browser checks can be bypassed.');
+Q(8,'Before security testing a live system you must','Have permission',['Hide it','Tell nobody','Delete logs'],'Unauthorised testing may be an offence.');
+Q(8,'How does security testing differ from UAT?','It checks the system resists misuse, not only that it meets business needs',['It is identical','It only tests colour','It replaces all testing'],'Both are needed before release.');
+Q(8,'POPIA stands for','Protection of Personal Information Act',['Public Online Privacy Internet Act','Private Online Protocol Information Act','Personal Online Policy Act'],'It is South Africa\'s data protection law.');
+Q(8,'How many conditions for lawful processing are in POPIA?','Eight',['Three','Five','Twelve'],'They include accountability, processing limitation and security safeguards.');
+Q(8,'Which is one of POPIA\'s conditions?','Purpose specification',['Free storage','Dark mode','Fast delivery'],'Personal information must be collected for a specific, lawful purpose.');
+Q(8,'The responsible party is','The organisation that decides why and how data is processed',['Any customer','The ISP','The device maker'],'It carries the main POPIA duties.');
+Q(8,'Which error message is safest to show users?','A simple "something went wrong, try again"',['The full database error','The server file path','The stack trace'],'Detailed errors help attackers.');
+CY_Q.forEach((q,i)=>{if(q.w.length!==3||q.m<1||q.m>8)throw new Error('bad question '+i)});
+window.CYQ={bank:()=>CY_Q,forModule:m=>CY_Q.filter(q=>q.m===m)};
+})();

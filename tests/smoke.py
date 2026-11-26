@@ -2,14 +2,14 @@
 Run: python3 tests/smoke.py"""
 import subprocess, time, sys, pathlib
 from playwright.sync_api import sync_playwright
-root = pathlib.Path(__file__).parent.parent
+import os; root = pathlib.Path(__file__).parent.parent / os.environ.get('BUILD','')
 srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8765', '--directory', str(root)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(1); errs = []; B = 'http://localhost:8765/'
 try:
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={'width': 390, 'height': 800}); pg.route('**/fonts.*/**', lambda r: r.abort())
         pg.on('pageerror', lambda e: errs.append(('pageerror', str(e)))); pg.on('console', lambda m: errs.append(('console', m.text)) if m.type == 'error' and 'ERR_FAILED' not in m.text else None)
-        pages = ['index.html', 'exam.html', 'career.html'] + ['module.html?m=%d' % i for i in range(1, 9)] + ['lab.html?lab=' + k for k in 'cia pass phish backup url perm log flaw'.split()]
+        pages = ['index.html', 'exam.html', 'career.html'] + (['guides.html', 'labs.html'] if os.environ.get('BUILD') else []) + ['module.html?m=%d' % i for i in range(1, 9)] + ['lab.html?lab=' + k for k in 'cia pass phish backup url perm log flaw'.split()]
         for u in pages:
             pg.goto(B + u); pg.wait_for_timeout(200)
             if pg.evaluate('document.documentElement.scrollWidth > innerWidth + 1'): errs.append(('overflow', u))
@@ -23,6 +23,15 @@ try:
         assert pg.evaluate("CY.state().ex.m2e1===true"), 'exercise not saved'
         # exam: start practice, answer, finish
         pg.goto(B + 'exam.html'); pg.click('[data-start=practice]'); pg.click('[data-ans="0"]'); assert 'Correct' in pg.inner_text('body') or 'Not quite' in pg.inner_text('body')
+        if os.environ.get('BUILD'):  # Build #2 assistant: search, definition, chips, next steps
+            pg.goto(B + 'index.html'); pg.fill('#q', 'what is phishing'); pg.press('#q', 'Enter')
+            assert 'definition' in pg.inner_text('#answer').lower() and 'phishing' in pg.inner_text('#answer').lower(), 'definition missing'
+            pg.fill('#q', '#password'); pg.press('#q', 'Enter'); assert 'Password lab' in pg.inner_text('#answer'), 'lab search'
+            for c in ['progress', 'notstarted', 'next', 'phishing', 'labs', 'quiz']:
+                pg.click('[data-chip=%s]' % c); assert len(pg.inner_text('#answer')) > 30, c
+            pg.click('[data-chip=quiz]'); pg.click('[data-q="0"]'); assert 'Correct' in pg.inner_text('#answer') or 'Not quite' in pg.inner_text('#answer')
+            pg.click('#review'); assert 'next steps' in pg.inner_text('#answer').lower()
+            assert 'Good' in pg.inner_text('#hello')
         b.close()
 finally:
     srv.terminate()

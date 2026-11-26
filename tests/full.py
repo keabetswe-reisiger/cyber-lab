@@ -1,7 +1,7 @@
 """Full run-through: solves every lab task, every exercise and every lesson quiz through the UI, passes each checkpoint, then checks the home page shows 8 of 8 modules complete."""
 import subprocess, time, sys, pathlib
 from playwright.sync_api import sync_playwright
-root = pathlib.Path(__file__).parent.parent
+import os; root = pathlib.Path(__file__).parent.parent / os.environ.get('BUILD','')
 srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8767', '--directory', str(root)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(1); B = 'http://localhost:8767/'; errs = []
 try:
@@ -41,7 +41,7 @@ try:
             pg.click('[data-cp=finish]')
             assert 'Checkpoint passed' in pg.inner_text('body'), 'checkpoint m%d' % m
             P = pg.evaluate('(()=>{const m=CYMODS.find(m=>m.id==%d);const p=CY.moduleProgress(m);return p.have+"/"+p.need})()' % m); assert P.split('/')[0] == P.split('/')[1], (m, P)
-        pg.goto(B + 'index.html'); t = pg.inner_text('#prog'); assert '8 of 8' in t, t
+        pg.goto(B + ('guides.html' if os.environ.get('BUILD') else 'index.html')); t = pg.inner_text('#prog'); assert '8 of 8' in t, t
         b.close()
 finally:
     srv.terminate()
