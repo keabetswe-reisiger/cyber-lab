@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cybersecurity Lab</title>
+<meta name="theme-color" content="#11203b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="cy.css">
+</head><body>
+<header><h1>Cybersecurity Lab</h1><span class="sp"></span><a href="index.html">Modules</a><a href="exam.html">Exam practice</a><a href="career.html">Career</a></header>
+<main>
+<h2 class="sec">Start here</h2>
+<div class="card"><div class="lbl">In plain words</div><div class="plain">This app teaches the basics of cybersecurity in eight modules, in a sensible order. Each module has short lessons, a hands-on practice lab, guided exercises and a ten-question checkpoint that you pass at 80%. You do not need any coding or networking background. It suits students and anyone who uses a phone, a laptop or a business system.</div>
+<div class="lbl">Coffee analogy</div><div class="cof">Think of it as training a new manager to protect a coffee shop: first what is worth protecting, then the keys (passwords), then spotting tricksters, then the equipment, the network, who may do what, how to read the cameras and tills, and finally what the law expects of you.</div>
+<div class="lbl">Worked example</div><div class="ex">Module 3 has 2 lessons, 2 exercises, 1 lab and 1 checkpoint = 6 steps. After 1 lesson and 1 exercise you have 2 of 6 steps, so the bar shows 33%. Passing the checkpoint with 8 of 10 is the last step.</div>
+<div class="lbl">Words to know</div><dl style="margin:0"><dt style="font-weight:700">module</dt><dd style="margin:0 0 6px">A group of lessons on one topic, with practice and a checkpoint.</dd><dt style="font-weight:700">lab</dt><dd style="margin:0 0 6px">A hands-on practice page. Solve 5 tasks to count it as done.</dd><dt style="font-weight:700">checkpoint</dt><dd style="margin:0 0 6px">Ten questions at the end of a module. 8 correct passes it.</dd></dl>
+<div class="lbl">Try it</div><ol style="margin:0;padding-left:20px"><li>Open module 1 below.</li><li>Read the Start here box, then the first lesson.</li><li>Answer the lesson quiz and see the bar move.</li></ol></div>
+<h2 class="sec">Your progress</h2>
+<div class="card" id="prog"></div>
+<h2 class="sec">The eight modules</h2>
+<ul class="mods" id="mods"></ul>
+<h2 class="sec">Practice labs</h2>
+<div class="grid" id="labs"></div>
+<h2 class="sec">After the modules</h2>
+<div class="grid">
+<a class="c card" href="exam.html"><b>Exam practice</b><small>96 original questions grouped by module, a 40-question mock with a 60 minute clock, and your score history.</small></a>
+<a class="c card" href="career.html"><b>Career, certificates and sources</b><small>Roles, entry certificates, South African salary indications, interview questions, and where the facts came from.</small></a></div>
+<h2 class="sec">How far to trust this</h2>
+<div class="msg info">The lessons and questions are original practice material written for this app and have not been reviewed by an outside expert. They teach defence only. Only test systems you own or have written permission to test. Laws and standards change, so confirm anything legal with an official source. The Career page marks each fact as sourced, indicative or unverified.</div>
+</main>
+<script src="cy-mods.js"></script><script src="cy-core.js"></script><script>
+(function(){const $=CY.$,esc=CY.esc;const s=CY.state();
+ const LAB={cia:'CIA sorter',pass:'Password lab',phish:'Phishing spotter',backup:'Backup planner',url:'Address inspector',perm:'Permissions audit',log:'Log detective',flaw:'Flaw finder'};
+ const ps=CYMODS.map(m=>({m,p:CY.moduleProgress(m,s)}));
+ const have=ps.reduce((a,x)=>a+x.p.have,0),need=ps.reduce((a,x)=>a+x.p.need,0),done=ps.filter(x=>x.p.have>=x.p.need).length;const nx=ps.find(x=>x.p.have<x.p.need);
+ $('prog').innerHTML=`<div class="kv"><span><b>${done} of ${ps.length}</b> modules complete</span><span><b>${have} of ${need}</b> steps</span></div><div class="bar" role="img" aria-label="Overall progress ${have} of ${need} steps"><i style="width:${Math.round(100*have/need)}%"></i></div><p class="mute" style="margin:8px 0 0">${nx?`Next up: <a href="${nx.m.href}">module ${nx.m.id}, ${esc(nx.m.title)}</a>.`:'Every module is complete. Take a mock exam and read the Career page.'}</p>`;
+ $('mods').innerHTML=ps.map(({m,p})=>{const cls=p.have>=p.need?'full':p.have>0?'part':'';return `<li><a class="c card ${cls}" href="${m.href}"><span class="num">MODULE ${m.id}</span><b>${esc(m.title)}</b><small>${esc(m.desc)}</small><div class="bar" aria-hidden="true"><i style="width:${Math.round(100*p.have/p.need)}%"></i></div><small>${p.have} of ${p.need} steps${p.have>=p.need?', complete':''}${m.prereq.length?' · after '+m.prereq.join(', '):''}</small></a></li>`}).join('');
+ $('labs').innerHTML=CYMODS.map(m=>{const n=CY.labCount(s,m.lab);return `<a class="c card" href="lab.html?lab=${m.lab}"><b>${esc(LAB[m.lab])}</b><small>Module ${m.id} · ${n} of 8 tasks solved${n>=CY.LABMIN?' · complete':''}</small></a>`}).join('')})();
+</script>
+</body></html>
