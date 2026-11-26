@@ -113,3 +113,36 @@ th{background:#f1f5fb;color:var(--navy)}th,td{border-color:var(--line)}
 .float .n{padding:8px 4px;color:#9aa0ad;line-height:1.25}.float .n b{display:block;color:var(--navy);font-size:18px;font-weight:400}
 @media(max-width:640px){header{padding:12px 14px;gap:2px 10px}header h1{font-size:26px;flex-basis:100%}header a{font-size:14px;padding:6px 4px}header a.cta{padding:9px 16px}.sp{display:none}.float{bottom:14px;width:78px}}
 code,pre{overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}.exr,.card{overflow-wrap:anywhere}
+
+/* ===== blog structure: article column, feature banner, post cards, table of contents ===== */
+.article{max-width:780px;margin:0 auto}.article.wide{max-width:1040px}
+.article .card{border:0;box-shadow:none;background:transparent;padding:0;margin:0 0 14px;border-radius:0}
+.article h2.sec{font-size:clamp(26px,4vw,36px);font-weight:400;margin:44px 0 14px;letter-spacing:-.5px}
+.article p,.article .plain{font-size:17px}
+.article .toc-card{background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.feature{position:relative;border-radius:14px;color:#fff;text-align:center;padding:26px 22px 40px;margin:26px auto 8px;overflow:hidden}
+.feature .mock{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;font-size:12px;margin-bottom:34px;opacity:.95}.feature .mock .mk{font-weight:700;font-size:15px;margin-right:auto}
+.feature .mock .ghost{border:1px solid #ffffffcc;border-radius:99px;padding:6px 16px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:11px;background:#ffffff26}
+.feature b{display:block;font-size:clamp(26px,5vw,46px);font-weight:600;line-height:1.18;max-width:20ch;margin:0 auto 14px;letter-spacing:-.5px}
+.feature .sub{display:block;font-size:15px;max-width:58ch;margin:0 auto;opacity:.95}
+a.feature-link{display:block;text-decoration:none;color:inherit}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:26px 22px}
+.post{display:flex;flex-direction:column;text-decoration:none;color:inherit;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:box-shadow .15s,transform .15s}
+.post:hover{box-shadow:0 10px 28px rgba(0,11,46,.12);transform:translateY(-2px)}
+.post .thumb{color:#fff;padding:18px 18px 20px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.post .thumb.short{min-height:100px}.post .thumb .n{position:absolute;top:10px;right:16px;font-size:54px;font-weight:700;opacity:.28;line-height:1}
+.post .thumb b{font-size:19px;font-weight:600;line-height:1.25}
+.post .pb{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}.post h3{font-size:20px;font-weight:600;margin:2px 0 0;color:var(--navy);line-height:1.3}.post p{font-size:14px;color:var(--mute);margin:0}
+.post .bar{margin-top:auto}
+.posts.small{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.author.sm{margin-top:4px;gap:10px}.author.sm .av{width:30px;height:30px;font-size:11px}.author.sm b{font-size:13px}.author.sm span.d{font-size:12px}
+ol.toc{margin:0;padding-left:22px;font-size:17px;line-height:2}ol.toc a{color:var(--navy);text-decoration:none;font-weight:500}ol.toc a:hover{color:var(--blue)}
+ol.toc.sub{font-size:15px;line-height:1.9}
+/* article details */
+.progress-strip{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:18px 0}
+.progress-strip .bar{flex:1;min-width:140px}
+.article .lsn{border:0;border-top:1px solid var(--line);border-radius:0;margin:0;background:transparent}.article .lsn:last-of-type{border-bottom:1px solid var(--line)}
+.article .lsn>summary{font-size:20px;font-weight:500;color:var(--navy);min-height:64px}.article .lsn[open]>summary{border-bottom:0}.article .lsn .in{padding:0 2px 22px}
+.article .exr{border:1px solid var(--line);background:#fff}
+.article ul,.article ol{font-size:17px}
+@media(max-width:640px){.feature{padding:20px 14px 30px}.feature .mock{gap:10px;margin-bottom:22px}.feature .mock .mk{flex-basis:100%}.posts{grid-template-columns:1fr}}

@@ -96,3 +96,15 @@ window.CYSTART={
  m8e2:C('m8e2','Who is responsible?','Under POPIA, which party is generally accountable for deciding why and how personal information is processed?',['The responsible party (the organisation that decides)','The customer whose data it is','The internet provider','The device manufacturer'],'The responsible party (the organisation that decides)','POPIA names the organisation that determines the purpose and means of processing as the responsible party, which carries the main duties.','Who decides what is done with the data?')
  };
 })();
+
+/* ---------- blog look: category, headline and banner colours for each module ---------- */
+window.CYMETA={
+1:{cat:'Foundations',head:'Know what you are protecting before you protect it',grad:['#3fc88a','#2fb6c9']},
+2:{cat:'Foundations',head:'Long, unique passwords and a second lock on every door',grad:['#6a8cff','#8f6bff']},
+3:{cat:'Threats',head:'Spot the fake message before it spots you',grad:['#ff8a5c','#ff4f7b']},
+4:{cat:'Threats',head:'Updates, malware and a backup that really saves you',grad:['#f6b73c','#ee7d3b']},
+5:{cat:'Defences',head:'What the padlock does, and what it does not',grad:['#2fb6c9','#3a7be0']},
+6:{cat:'Defences',head:'Who may do what: least privilege in practice',grad:['#8a63d2','#4f6bed']},
+7:{cat:'Response',head:'Read the log, contain the attack, learn from it',grad:['#2d4b8d','#0a7cff']},
+8:{cat:'Response',head:'Secure software, privacy law and security testing',grad:['#1fa37a','#3fc88a']}};
+window.CYCATS=['Foundations','Threats','Defences','Response'];

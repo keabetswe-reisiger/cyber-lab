@@ -2,17 +2,19 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cybersecurity exam practice</title>
 <meta name="theme-color" content="#2d4b8d"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"><link rel="stylesheet" href="cy.css?v=1795696342">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"><link rel="stylesheet" href="cy.css?v=1795696801">
 </head><body>
 <div class="topbar">Free, hands-on cybersecurity practice for students. <a href="career.html">Read more</a></div>
-<header><h1><a href="index.html"><span class="be">Cyber</span><span class="rest">Lab</span></a></h1><span class="sp" style="flex:1"></span><a href="index.html">Modules</a><a href="index.html#labs">Labs</a><a href="career.html">Career</a><a class="cta" href="exam.html">Exam practice</a></header>
+<header><h1><a href="index.html"><span class="be">Cyber</span><span class="rest">Lab</span></a></h1><span class="sp" style="flex:1"></span><a href="index.html?cat=Foundations">Foundations</a><a href="index.html?cat=Threats">Threats</a><a href="index.html?cat=Defences">Defences</a><a href="index.html?cat=Response">Response</a><a href="index.html#toc">Table of Contents</a><a class="cta" href="exam.html">Check the exam</a></header>
 <main>
-<h2 class="sec">Exam practice</h2>
+<section class="hero"><span class="pill">Exam practice</span><h1>Check what you know</h1><div class="author"><span class="av">CL</span><div><b>Cybersecurity Lab</b><span class="d">Updated November 26, 2026 · 96 questions</span></div></div></section>
+<div class="article wide"><div class="feature" style="background:linear-gradient(135deg,#2d4b8d,#0a7cff)"><div class="mock"><span class="mk">CyberLab</span><span>Practise</span><span>Mock</span><span>History</span><span class="ghost">Exam</span></div><b>Practise like it is the real thing</b><span class="sub">96 original questions, a 40-question mock and your score history</span></div></div>
+<div class="article">
 <div class="msg info"><b>These are original practice questions</b> written for this app to match the topics entry-level cybersecurity exams cover. They are not taken from any real exam, so they cannot show you what a particular certificate asks. Also use the official sample material for the exam you choose (see the Career page).</div>
 <div class="row" id="tabs" style="margin:10px 0"></div>
 <div id="view"></div>
-</main>
-<script src="cy-q.js?v=1795696342"></script><script src="cy-mods.js?v=1795696342"></script><script src="cy-core.js?v=1795696342"></script><script>
+</div></main>
+<script src="cy-q.js?v=1795696801"></script><script src="cy-mods.js?v=1795696801"></script><script src="cy-core.js?v=1795696801"></script><script>
 const Q=CYQ.bank().map(q=>Object.assign({},q,{mod:q.m}));const $=id=>document.getElementById(id),esc=CY.esc;
 const title=n=>{const m=CYMODS.find(x=>x.id===n);return 'Module '+n+': '+(m?m.title:'')};
 let tab='practice';let run=null;let timer=null;

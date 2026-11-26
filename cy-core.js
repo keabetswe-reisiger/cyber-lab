@@ -22,6 +22,9 @@
    const need=m.lessons.length+exIds.length+(m.lab?1:0)+1;
    return{les,lesN:m.lessons.length,ex,exN:exIds.length,lab,labN:m.lab?1:0,chk,chkN:1,have:les+ex+lab+chk,need}}
  };
+
+ CY.author=(extra)=>`<div class="author"><span class="av">CL</span><div><b>Cybersecurity Lab</b><span class="d">Updated November 26, 2026${extra?' · '+CY.esc(extra):''}</span></div></div>`;
+ CY.banner=(head,sub,grad,items,cta)=>`<div class="feature" style="background:linear-gradient(135deg,${grad[0]},${grad[1]})"><div class="mock"><span class="mk">CyberLab</span>${(items||['Lessons','Lab','Checkpoint']).map(x=>'<span>'+CY.esc(x)+'</span>').join('')}<span class="ghost">${CY.esc(cta||'Start')}</span></div><b>${CY.esc(head)}</b><span class="sub">${CY.esc(sub||'')}</span></div>`;
  document.addEventListener('DOMContentLoaded',()=>{if(document.querySelector('.float'))return;const f=document.createElement('div');f.className='float';f.innerHTML='<a class="buy" href="exam.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2l-2 5v13h16V7l-2-5zM4 7h16M9 11a3 3 0 006 0"/></svg>Take the exam</a><div class="n"><b>96</b>practice questions</div>';document.body.appendChild(f)});
  if('serviceWorker' in navigator&&location.protocol.startsWith('http')){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 })();
