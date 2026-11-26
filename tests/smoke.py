@@ -7,8 +7,8 @@ srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8765', '--director
 time.sleep(1); errs = []; B = 'http://localhost:8765/'
 try:
     with sync_playwright() as p:
-        b = p.chromium.launch(); pg = b.new_page(viewport={'width': 390, 'height': 800})
-        pg.on('pageerror', lambda e: errs.append(('pageerror', str(e)))); pg.on('console', lambda m: errs.append(('console', m.text)) if m.type == 'error' else None)
+        b = p.chromium.launch(); pg = b.new_page(viewport={'width': 390, 'height': 800}); pg.route('**/fonts.*/**', lambda r: r.abort())
+        pg.on('pageerror', lambda e: errs.append(('pageerror', str(e)))); pg.on('console', lambda m: errs.append(('console', m.text)) if m.type == 'error' and 'ERR_FAILED' not in m.text else None)
         pages = ['index.html', 'exam.html', 'career.html'] + ['module.html?m=%d' % i for i in range(1, 9)] + ['lab.html?lab=' + k for k in 'cia pass phish backup url perm log flaw'.split()]
         for u in pages:
             pg.goto(B + u); pg.wait_for_timeout(200)

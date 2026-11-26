@@ -22,5 +22,6 @@
    const need=m.lessons.length+exIds.length+(m.lab?1:0)+1;
    return{les,lesN:m.lessons.length,ex,exN:exIds.length,lab,labN:m.lab?1:0,chk,chkN:1,have:les+ex+lab+chk,need}}
  };
+ document.addEventListener('DOMContentLoaded',()=>{if(document.querySelector('.float'))return;const f=document.createElement('div');f.className='float';f.innerHTML='<a class="buy" href="exam.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2l-2 5v13h16V7l-2-5zM4 7h16M9 11a3 3 0 006 0"/></svg>Take the exam</a><div class="n"><b>96</b>practice questions</div>';document.body.appendChild(f)});
  if('serviceWorker' in navigator&&location.protocol.startsWith('http')){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 })();

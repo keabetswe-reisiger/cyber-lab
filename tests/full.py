@@ -6,7 +6,7 @@ srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8767', '--director
 time.sleep(1); B = 'http://localhost:8767/'; errs = []
 try:
     with sync_playwright() as p:
-        b = p.chromium.launch(); pg = b.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
+        b = p.chromium.launch(); pg = b.new_page(); pg.route('**/fonts.*/**', lambda r: r.abort()); pg.on('pageerror', lambda e: errs.append(str(e)))
         for lab in 'cia pass phish backup url perm log flaw'.split():
             pg.goto(B + 'lab.html?lab=' + lab)
             n = pg.evaluate('CYLABS[%r].tasks.length' % lab)

@@ -16,7 +16,7 @@
  const hashStr=s=>{let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h||1};
  function head(P){const pre=M.prereq.length?'Works best after module'+(M.prereq.length>1?'s ':' ')+M.prereq.join(' and '):'No prerequisite';const done=P.have>=P.need;
   const step=(l,h,n,ok)=>`<span class="tag${ok?' ok':''}">${l} ${h} of ${n}</span>`;
-  return `<div class="card"><div class="crumbs2"><a href="index.html">All modules</a> / Module ${M.id}</div><h2>Module ${M.id}: ${esc(M.title)}</h2><p class="mute" style="margin:0 0 6px">${esc(M.desc)}</p>
+  return `<section class="hero"><span class="pill">Module ${M.id} of ${CYMODS.length}</span><h1>${esc(M.title)}</h1><p class="lede">${esc(M.desc)}</p></section><div class="card"><div class="crumbs2"><a href="index.html">All modules</a> / Module ${M.id}</div>
   <div class="kv"><span>About <b>${hours} hours</b></span><span>${esc(pre)}</span><span>Progress <b>${P.have} of ${P.need}</b> steps</span></div>
   <div class="bar" role="img" aria-label="Module progress ${P.have} of ${P.need}"><i style="width:${Math.round(100*P.have/P.need)}%"></i></div>
   <div class="steps">${step('Lessons',P.les,P.lesN,P.les===P.lesN)}${step('Exercises',P.ex,P.exN,P.ex===P.exN)}${M.lab?step('Lab',P.lab,1,P.lab===1):''}${step('Checkpoint',P.chk,1,P.chk===1)}</div>
