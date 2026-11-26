@@ -23,7 +23,7 @@ try:
         assert pg.evaluate("CY.state().ex.m2e1===true"), 'exercise not saved'
         # exam: start practice, answer, finish
         pg.goto(B + 'exam.html'); pg.click('[data-start=practice]'); pg.click('[data-ans="0"]'); assert 'Correct' in pg.inner_text('body') or 'Not quite' in pg.inner_text('body')
-        if os.environ.get('BUILD'):  # Build #2 assistant: search, definition, chips, next steps
+        if os.environ.get('BUILD') == 'build2':  # Build #2 assistant: search, definition, chips, next steps
             pg.goto(B + 'index.html'); pg.fill('#q', 'what is phishing'); pg.press('#q', 'Enter')
             assert 'definition' in pg.inner_text('#answer').lower() and 'phishing' in pg.inner_text('#answer').lower(), 'definition missing'
             pg.fill('#q', '#password'); pg.press('#q', 'Enter'); assert 'Password lab' in pg.inner_text('#answer'), 'lab search'
@@ -32,6 +32,10 @@ try:
             pg.click('[data-chip=quiz]'); pg.click('[data-q="0"]'); assert 'Correct' in pg.inner_text('#answer') or 'Not quite' in pg.inner_text('#answer')
             pg.click('#review'); assert 'next steps' in pg.inner_text('#answer').lower()
             assert 'Good' in pg.inner_text('#hello')
+        if os.environ.get('BUILD') == 'build3':  # Build #3: skyline hero + expandable tiles
+            pg.goto(B + 'index.html'); assert pg.query_selector('svg.sky'), 'skyline missing'
+            pg.click('.tile >> nth=0'); assert pg.is_visible('#panel') and 'Guide' in pg.inner_text('#panel'), 'tile panel'
+            pg.click('.tile >> nth=0'); assert not pg.is_visible('#panel'), 'tile did not close'
         b.close()
 finally:
     srv.terminate()

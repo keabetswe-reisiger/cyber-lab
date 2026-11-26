@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CyberLab</title>
+<meta name="theme-color" content="#000000"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap"><link rel="stylesheet" href="cy.css?v=1795697721">
+</head><body>
+<header class="site"><a class="brand" href="index.html" aria-label="CyberLab home">CYBER<b>LAB</b></a><nav aria-label="Sections"><a data-tab="guides" href="guides.html">Guides</a><a data-tab="labs" href="labs.html">Labs</a><a data-tab="exam" href="exam.html">Exam</a><a data-tab="career" href="career.html">Career</a></nav></header>
+<section class="hero-wide" id="top">
+<div class="hero-copy"><h1>Smarter Security for All</h1><p>See how cybersecurity protects everyday life: your passwords, your phone, your shop and your data.</p><a class="go" href="#guides" id="explore">Explore more</a></div>
+<div class="tiles" id="tiles" role="group" aria-label="Guide categories"></div>
+</section>
+<div class="tile-panel" id="panel" hidden><div class="in" id="panelin"></div></div>
+<main>
+<div class="stats" id="stats"></div>
+<h2 class="sec" id="guides">All eight guides</h2>
+<div class="rowlist" id="rows"></div>
+<h2 class="sec">Practice labs</h2>
+<div class="posts small" id="labs"></div>
+<h2 class="sec">Start here</h2>
+<div class="card"><div class="lbl">In plain words</div><div class="plain">This app teaches the basics of cybersecurity in eight guides, in a sensible order. Each guide has short lessons, a hands-on practice lab, guided exercises and a ten-question checkpoint that you pass at 80%. You do not need any coding or networking background.</div>
+<div class="lbl">Coffee analogy</div><div class="cof">Think of it as training a new manager to protect a coffee shop: first what is worth protecting, then the keys (passwords), then spotting tricksters, then the equipment, the network, who may do what, how to read the cameras and tills, and finally what the law expects of you.</div>
+<div class="lbl">Worked example</div><div class="ex">Guide 3 has 2 lessons, 2 exercises, 1 lab and 1 checkpoint = 6 steps. After 1 lesson and 1 exercise you have 2 of 6 steps, so the bar shows 33%. Passing the checkpoint with 8 of 10 is the last step.</div></div>
+<h2 class="sec">How far to trust this</h2>
+<div class="msg info">The lessons and questions are original practice material and have not been reviewed by an outside expert. They teach defence only. Only test systems you own or have written permission to test. Laws change, so confirm anything legal with an official source. The <a href="career.html">Career page</a> marks each fact as sourced, indicative or unverified.</div>
+</main>
+<footer class="site">CYBERLAB · Practice material only. Other designs: <a href="../index.html">Build #1 (blog)</a> · <a href="../build2/index.html">Build #2 (dark assistant)</a>.</footer>
+<script src="cy-lessons.js?v=1795697721"></script><script src="cy-mods.js?v=1795697721"></script><script src="cy-core.js?v=1795697721"></script><script src="cy-labs.js?v=1795697721"></script><script src="cy-skyline.js?v=1795697721"></script><script>
+(function(){const $=CY.$,esc=CY.esc;const s=CY.state();
+ const LAB={};Object.keys(CYLABS).forEach(k=>LAB[k]=CYLABS[k].title);
+ $('top').insertAdjacentHTML('afterbegin',CY.skyline());
+ const ps=CYMODS.map(m=>({m,meta:CYMETA[m.id],p:CY.moduleProgress(m,s),h:Math.round(m.lessons.map(CYL.byId).reduce((a,l)=>a+l.h,0)*2)/2}));
+ const have=ps.reduce((a,x)=>a+x.p.have,0),need=ps.reduce((a,x)=>a+x.p.need,0),done=ps.filter(x=>x.p.have>=x.p.need).length;
+ /* tiles = the four categories; the + opens a panel listing that category's guides */
+ $('tiles').innerHTML=CYCATS.map(c=>{const g=ps.filter(x=>x.meta.cat===c);const d=g.filter(x=>x.p.have>=x.p.need).length;return `<button class="tile" aria-expanded="false" data-cat="${c}"><span>${esc(c)}<small>${g.length} guides · ${d} complete</small></span><span class="plus" aria-hidden="true">+</span></button>`}).join('');
+ let openCat=null;
+ function showPanel(c){const panel=$('panel');openCat=c;document.querySelectorAll('.tile').forEach(t=>t.setAttribute('aria-expanded',String(t.dataset.cat===c)));
+  if(!c){panel.hidden=true;return}
+  $('panelin').innerHTML=ps.filter(x=>x.meta.cat===c).map(({m,p,h})=>`<a class="row-link" href="${m.href}"><span><b>Guide ${m.id}: ${esc(m.title)}</b><br><small>${esc(m.desc)}</small></span><span style="text-align:right"><small>${p.have} of ${p.need} steps · about ${h} h</small><div class="bar" style="margin-top:6px"><i style="width:${Math.round(100*p.have/p.need)}%"></i></div></span></a>`).join('');panel.hidden=false}
+ $('tiles').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;showPanel(openCat===t.dataset.cat?null:t.dataset.cat)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')showPanel(null)});
+ $('stats').innerHTML=`<div><b>${done} / ${ps.length}</b><span>guides complete</span></div><div><b>${have} / ${need}</b><span>steps done</span></div><div><b>8</b><span>practice labs</span></div><div><b>96</b><span>exam questions</span></div>`;
+ $('rows').innerHTML=ps.map(({m,p,h})=>`<a href="${m.href}"><span class="n">${m.id}</span><span><b>${esc(m.title)}</b><small>${esc(m.desc)}</small></span><span class="bar" aria-hidden="true"><i style="width:${Math.round(100*p.have/p.need)}%"></i></span></a>`).join('');
+ $('labs').innerHTML=CYMODS.map(m=>{const n=CY.labCount(s,m.lab);return `<a class="post" href="lab.html?lab=${m.lab}"><div class="thumb short"><b>${esc(LAB[m.lab])}</b></div><div class="pb"><span class="pill" style="align-self:flex-start">Guide ${m.id}</span><div class="bar" aria-hidden="true"><i style="width:${Math.min(100,Math.round(100*n/CY.LABMIN))}%"></i></div><small>${n} of 8 tasks solved${n>=CY.LABMIN?' · complete':''}</small></div></a>`}).join('')})();
+</script>
+</body></html>

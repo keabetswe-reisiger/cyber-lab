@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CyberLab Guides</title>
+<meta name="theme-color" content="#000000"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap"><link rel="stylesheet" href="cy.css?v=1795697721">
+</head><body>
+<header class="site"><a class="brand" href="index.html" aria-label="CyberLab home">CYBER<b>LAB</b></a><nav aria-label="Sections"><a data-tab="guides" href="guides.html">Guides</a><a data-tab="labs" href="labs.html">Labs</a><a data-tab="exam" href="exam.html">Exam</a><a data-tab="career" href="career.html">Career</a></nav></header>
+<main>
+<section class="hero"><span class="pill" id="pill">Guides</span><h1 id="h1">Eight guides, in order</h1><p class="lede" id="lede">Short lessons, a practice lab, exercises and a checkpoint for each.</p></section>
+<div class="article wide">
+<div class="card toc-card" style="margin-bottom:22px"><div id="prog"></div><div class="row" id="cats" style="margin-top:12px"></div></div>
+<div class="posts" id="posts"></div>
+<h2 class="sec" id="toc">Table of Contents</h2><div class="toc-card"><ol class="toc" id="toclist"></ol></div>
+</div>
+</main>
+<script src="cy-lessons.js?v=1795697721"></script><script src="cy-mods.js?v=1795697721"></script><script src="cy-core.js?v=1795697721"></script><script src="cy-labs.js?v=1795697721"></script><script>
+(function(){const $=CY.$,esc=CY.esc;const s=CY.state();const q=new URLSearchParams(location.search).get('cat');
+ const ps=CYMODS.map(m=>({m,meta:CYMETA[m.id],p:CY.moduleProgress(m,s),h:Math.round(m.lessons.map(CYL.byId).reduce((a,l)=>a+l.h,0)*2)/2}));
+ const have=ps.reduce((a,x)=>a+x.p.have,0),need=ps.reduce((a,x)=>a+x.p.need,0),done=ps.filter(x=>x.p.have>=x.p.need).length;
+ const shown=q&&CYCATS.includes(q)?ps.filter(x=>x.meta.cat===q):ps;if(q&&CYCATS.includes(q)){$('pill').textContent=q;$('h1').textContent=q+' guides'}
+ $('prog').innerHTML=`<div class="kv"><span><b>${done} of ${ps.length}</b> guides complete</span><span><b>${have} of ${need}</b> steps</span></div><div class="bar" role="img" aria-label="Overall progress ${have} of ${need} steps" style="margin-top:8px"><i style="width:${Math.round(100*have/need)}%"></i></div>`;
+ $('cats').innerHTML='<a class="btn" href="guides.html">All</a>'+CYCATS.map(c=>`<a class="btn" href="guides.html?cat=${c}">${c}</a>`).join('');
+ $('posts').innerHTML=shown.map(({m,meta,p,h})=>`<a class="post" href="${m.href}"><div class="thumb" style="background:linear-gradient(135deg,${meta.grad[0]},${meta.grad[1]})"><span class="n">${m.id}</span><b>${esc(meta.head)}</b></div><div class="pb"><span class="pill" style="align-self:flex-start">${esc(meta.cat)}</span><h3>${esc(m.title)}</h3><p>${esc(m.desc)}</p><div class="bar" aria-hidden="true"><i style="width:${Math.round(100*p.have/p.need)}%"></i></div><div class="author sm"><span class="av">CL</span><div><b>CyberLab</b><span class="d">About ${h} hours · ${p.have} of ${p.need} steps${p.have>=p.need?' · complete':''}</span></div></div></div></a>`).join('');
+ $('toclist').innerHTML=ps.map(({m,p})=>`<li><a href="${m.href}">${esc(m.title)}</a> <span class="mute">${p.have>=p.need?'complete':p.have+' of '+p.need}</span></li>`).join('')})();
+</script>
+</body></html>
