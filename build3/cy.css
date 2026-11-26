@@ -161,3 +161,34 @@ input,select,textarea{border-color:#9db9e6}input:focus,select:focus,button:focus
 .feature::before{background:linear-gradient(120deg,transparent 40%,rgba(255,255,255,.12))}
 footer.site{background:#000b2e;color:#b7c3e0;border-top:3px solid #0a7cff}
 .hero-copy h1,.hero-copy p{color:#fff}
+
+/* ---- soften: remove leftover black/white styling, use Build #1's light, rounded, blue look ---- */
+header.site{background:#fff;color:#000b2e;border-bottom:1px solid #e6e9f0;box-shadow:none}
+header.site .brand{color:#000b2e;font-weight:400;letter-spacing:-.02em;font-size:28px}header.site .brand b{color:#0a7cff;font-weight:900}header.site .brand{text-transform:none}
+header.site nav a{color:#000b2e;font-weight:500}header.site nav a:hover,header.site nav a.on{color:#0a7cff;border-bottom-color:#0a7cff}
+button,.btn{border-radius:7px;text-transform:none;letter-spacing:0;font-size:14px;font-weight:500;border:1px solid #cfd8ea;color:#000b2e;background:#fff}
+button:hover,.btn:hover{background:#fff;color:#0a7cff;border-color:#0a7cff}
+button.pri,.btn.solid{background:#0a7cff;border-color:#0a7cff;color:#fff}button.pri:hover{background:#0866d6;border-color:#0866d6;color:#fff}
+.hero-copy .go{border-radius:7px;text-transform:none;letter-spacing:0;font-size:15px;font-weight:500;padding:13px 28px}
+.card,.post,.exr,.progress-strip,.dtab{border-radius:12px;border-color:#e6e9f0;box-shadow:0 1px 2px rgba(0,11,46,.04)}
+.article .card{box-shadow:none}.article .toc-card{border-radius:12px;border:1px solid #e6e9f0;border-left:4px solid #0a7cff}
+.post{overflow:hidden}.post:hover{box-shadow:0 10px 26px rgba(0,11,46,.12);border-color:#cfd8ea;transform:translateY(-2px)}
+.pill{border-radius:6px;text-transform:none;letter-spacing:0;font-weight:400;font-size:14px;padding:4px 14px}
+.tag{border-radius:99px;border-color:#dce9f8;background:#dce9f8;color:#2b6cb0;font-weight:400}.steps .tag{background:#f4f7fc;border-color:#e6e9f0;color:#6b7080}.steps .tag.ok{background:#e7f6dc;border-color:#bfe39a;color:#2f6b0a}
+.bar,.bar i{border-radius:99px}
+.opt{border-radius:8px;border:1px solid #dde3ee}.opt.right{border-width:1px!important}.opt.wrong{border-width:1px!important}
+.msg{border-radius:10px}.msg.no{border:1px solid #f1b4ae;border-left:4px solid #c0392b}
+.ex{border:1px dashed #b9c8e4;border-radius:8px}.cof,.why{border-radius:6px}
+input,select,textarea{border:1px solid #cfd8ea;border-radius:8px}
+th,.dtab th{background:#eef3fb;color:#000b2e}th,td{border:1px solid #e6e9f0}
+code,pre{border-radius:6px}
+.lbl{letter-spacing:.05em}
+.author .av{border-radius:50%}.feature{border-radius:14px}.feature .mock .ghost{border-radius:99px}.post .thumb{border-radius:0}
+.stats{border:1px solid #e6e9f0;border-radius:12px;overflow:hidden}.stats div{border-right:1px solid #e6e9f0}.stats div:last-child{border-right:0}
+.rowlist a,.rowlist a:last-child{border-color:#e6e9f0}.rowlist a{padding:16px 8px}.rowlist .n{color:#0a7cff}
+h2.sec{border-bottom:0;padding-bottom:0;display:block;font-weight:700}
+.tile-panel{background:#2d4b8d;border-bottom:0}.tile-panel a.row-link{border-top-color:#4a68a8}.tile-panel .bar{background:#4a68a8}.tile-panel .bar i{background:#fff}.tile-panel small{color:#dbe6ff}
+footer.site{background:#2d4b8d;color:#dbe6ff;border-top:0}
+.tile{border-color:rgba(255,255,255,.4)}.tiles{border-left-color:rgba(255,255,255,.4)}
+.article .lsn{border-top:1px solid #e6e9f0}.article .lsn:last-of-type{border-bottom:1px solid #e6e9f0}
+.plain{border-left-width:3px}
